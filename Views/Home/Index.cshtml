@@ -1,0 +1,62 @@
+﻿@model List<Assignment>
+
+@{
+    ViewData["Title"] = "Assignments";
+}
+
+
+<div>
+    <a asp-controller="Assignment" asp-action="Add">Add New Assignment</a>
+</div>
+
+<div class="mb-3">
+    <form asp-controller="Home" asp-action="Index" method="get">
+        <input type="text" name="searchTerm" class="form-control" placeholder="Search filter" />
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+</div>
+
+
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Date Assigned</th>
+            <th>Owner First Name</th>
+            <th>Owner Last Name</th>
+            <th>Address</th>
+            <th>Phone</th>
+            <th>Problem Description</th>
+            <th>Completed</th>
+            <th>EmployeeId</th>
+            <th>Employee First Name</th>
+            <th>Employee Last Name</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var assignment in Model)
+        {
+        <tr>
+            <td>@assignment.DateAssigned</td>
+            <td>@assignment.OwnerFirstName</td>
+            <td>@assignment.OwnerLastName</td>
+            <td>@assignment.Address</td>
+            <td>@assignment.Phone</td>
+            <td>@assignment.ProblemDescription</td>
+            <td>@assignment.Completed</td>
+            <td>@assignment.EmployeeId</td>
+            <td>@assignment.Employee.EmployeeFirstName</td>
+            <td>@assignment.Employee.EmployeeLastName</td>
+            <td>
+                <a asp-controller="Assignment" asp-action="Edit"
+                    asp-route-id="@assignment.AssignmentId">Edit</a>
+                <a asp-controller="Assignment" asp-action="Delete" 
+                    asp-route-id="@assignment.AssignmentId">Delete</a>
+            </td>
+            
+            
+        </tr>
+        }
+        </tbody>
+        </table>
+
